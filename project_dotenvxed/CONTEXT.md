@@ -10,7 +10,7 @@ Demonstrate the Caesar cipher with a shift loaded through dotenvx.
 - Run `npm run cli` with an operation and a message.
 
 ## Rules
-- Keep the clear configuration and the key file local and ignored by Git.
+- Use the checked-in configuration and keys only with public sample data.
 
 ## Background
 - [Setup and examples](README.md).

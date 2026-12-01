@@ -6,13 +6,9 @@ This command reads `CAESAR_SHIFT` from `.env`. `CAESAR_SHIFT` is the number of l
 
 Use Node.js 24.14.0, the version used to test this example. The project uses Node.js built-in features and has no dependencies to install.
 
-If you don't have an `.env` file, copy [.env.example](.env.example) to `.env` from `project_plain`:
+The checked-in [.env](.env) contains `CAESAR_SHIFT=5`. Open the file to see the setting the program will read. Edit the number to try any whole number from 0 to 25. The [.env.example](.env.example) template explains the range if you want to make a new configuration file.
 
-```sh
-cp .env.example .env
-```
-
-Open `.env` and replace `XXX` with a whole number from 0 to 25. Set `CAESAR_SHIFT=5` to follow the examples below. This example setting is safe to share. A Caesar cipher is a learning example and should never protect real secrets.
+The shift is public sample data. A Caesar cipher is a learning example and should never protect real secrets.
 
 ## Encrypt and decrypt a message
 

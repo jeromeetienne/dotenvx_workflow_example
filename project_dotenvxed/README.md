@@ -4,29 +4,15 @@ This project reads `CAESAR_SHIFT` through dotenvx. `CAESAR_SHIFT` is the number 
 
 ## Set up the example
 
-Run these commands from `project_dotenvxed`.
+From `project_dotenvxed`, run:
 
-1. Install dotenvx.
+```sh
+npm install
+```
 
-   ```sh
-   npm install
-   ```
+The example is ready to run with shift `5`. Git includes the [readable configuration](.env.dotenvx_private_clear), the [encrypted configuration](.env.dotenvx_public_encrypted), and the [demo key file](.env.dotenvx_keys). The demo key file contains both the public encryption key and the private decryption key. **Anyone can read the demo private key. Use these keys only with public sample data.**
 
-2. If `.env.dotenvx_private_clear` is missing, copy the [example file](.env.dotenvx_private_clear.example) to create it.
-
-   ```sh
-   cp .env.dotenvx_private_clear.example .env.dotenvx_private_clear
-   ```
-
-   Open `.env.dotenvx_private_clear` and replace `XXX` with a whole number from 0 to 25. Set `CAESAR_SHIFT=5` to follow the examples below.
-
-3. Generate the encrypted configuration.
-
-   ```sh
-   npm run dotenv:encrypt
-   ```
-
-   The command keeps the readable number in `.env.dotenvx_private_clear` and writes the encrypted number to `.env.dotenvx_public_encrypted`. On the first run, it creates `.env.dotenvx_keys` with the public encryption key and private decryption key. Git ignores all three files.
+If you need to recreate the readable configuration, copy the [template](.env.dotenvx_private_clear.example) to `.env.dotenvx_private_clear` and replace `XXX` with a whole number from 0 to 25. Then run `npm run dotenv:encrypt` to recreate the encrypted file.
 
 ## Encrypt and decrypt a message
 
