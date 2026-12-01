@@ -1,0 +1,8 @@
+{
+  "name": "project_plain",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "cli": "node --env-file=.env src/cli.ts"
+  }
+}

@@ -1,0 +1,4 @@
+/.env.dotenvx_private_clear
+/.env.dotenvx_public_encrypted
+/.env.dotenvx_keys
+/node_modules/
