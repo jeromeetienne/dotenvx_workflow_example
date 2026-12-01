@@ -1,12 +1,12 @@
-# Directory Context: `/tmp/dotenvx_workflow_example/project_dotenvxed`
+# Directory Context: `/examples/with_dotenvx`
 
 ## Purpose
 Demonstrate the Caesar cipher with a shift loaded through dotenvx.
 
 ## Key Exports & Entry Points
-- [scripts/](scripts/CONTEXT.md) generates the encrypted configuration.
+- The [shared script](../../scripts/dotenv_encrypt.sh) generates the encrypted configuration.
 - [src/](src/CONTEXT.md) runs the Caesar cipher.
-- Run `npm run dotenv:encrypt` to generate the encrypted configuration.
+- Run `bash ../../scripts/dotenv_encrypt.sh` to generate the encrypted configuration.
 - Run `npm run cli` with an operation and a message.
 
 ## Rules

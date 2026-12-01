@@ -1,9 +1,8 @@
 {
-  "name": "project_dotenvxed",
+  "name": "with_dotenvx",
   "private": true,
   "type": "module",
   "scripts": {
-    "dotenv:encrypt": "bash scripts/dotenv_encrypt.sh",
     "cli": "dotenvx run --file .env.dotenvx_public_encrypted --env-keys-file .env.dotenvx_keys --strict --overload --no-armor --no-native -- node src/cli.ts"
   },
   "dependencies": {

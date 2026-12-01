@@ -1,5 +1,5 @@
 {
-  "name": "project_plain",
+  "name": "without_dotenvx",
   "private": true,
   "type": "module",
   "scripts": {

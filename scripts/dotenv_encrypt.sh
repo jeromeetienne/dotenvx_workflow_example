@@ -1,22 +1,18 @@
 #!/usr/bin/env bash
-# Read the Caesar shift from .env.dotenvx_private_clear and generate
-# .env.dotenvx_public_encrypted for the Caesar cipher command to use.
+# Run from the project directory containing .env.dotenvx_private_clear.
+# Read that file and generate .env.dotenvx_public_encrypted beside it.
 
 # Stop on a failed command (-e) or an unset variable (-u). With pipefail,
 # the encryption pipeline fails if dotenvx fails, even if sed succeeds.
 set -euo pipefail
 
-# BASH_SOURCE[0] is the path to this script. Move one level up from scripts/
-# so every relative filename below is relative to the project folder.
-cd "$(dirname "${BASH_SOURCE[0]}")/.."
-
 # Give the current user access to newly created files.
 # Deny access to other users, including for the new private key file.
 umask 077
 
-# DOTENVX_PRIVATE_CLEAR_FILENAME is the file you edit. It holds the readable shift.
+# DOTENVX_PRIVATE_CLEAR_FILENAME is the file you edit. It holds the readable settings.
 DOTENVX_PRIVATE_CLEAR_FILENAME='.env.dotenvx_private_clear'
-# DOTENVX_PUBLIC_ENCRYPTED_FILENAME is the file the Caesar cipher command reads through dotenvx.
+# DOTENVX_PUBLIC_ENCRYPTED_FILENAME is the file dotenvx reads when starting the program.
 DOTENVX_PUBLIC_ENCRYPTED_FILENAME='.env.dotenvx_public_encrypted'
 # DOTENVX_KEYS_FILENAME holds the public encryption key and private decryption key.
 DOTENVX_KEYS_FILENAME='.env.dotenvx_keys'
@@ -35,9 +31,9 @@ if [[ ! -x "$DOTENVX_EXE_PATH" ]]; then
 	exit 1
 fi
 
-# The clear file supplies CAESAR_SHIFT, the number of letters to move when encrypting.
+# The clear file supplies the settings dotenvx will encrypt.
 if [[ ! -f "$DOTENVX_PRIVATE_CLEAR_FILENAME" ]]; then
-	printf 'Create %s with your readable Caesar shift first.\n' "$DOTENVX_PRIVATE_CLEAR_FILENAME" >&2
+	printf 'Create %s with your readable settings first.\n' "$DOTENVX_PRIVATE_CLEAR_FILENAME" >&2
 	exit 1
 fi
 
@@ -46,7 +42,7 @@ if [[ ! -f "$DOTENVX_KEYS_FILENAME" ]]; then
 	# --stdout does not save a new private key. To generate a key pair, run
 	# dotenvx on the made-up setting KEY_SETUP=placeholder. Write the
 	# placeholder to DOTENVX_PUBLIC_ENCRYPTED_FILENAME so dotenvx derives the key names
-	# from that filename. The readable shift stays in DOTENVX_PRIVATE_CLEAR_FILENAME.
+	# from that filename. The readable settings stays in DOTENVX_PRIVATE_CLEAR_FILENAME.
 	printf 'KEY_SETUP=placeholder\n' > "$DOTENVX_PUBLIC_ENCRYPTED_FILENAME"
 	"$DOTENVX_EXE_PATH" encrypt --file "$DOTENVX_PUBLIC_ENCRYPTED_FILENAME" --env-keys-file "$DOTENVX_KEYS_FILENAME" "${LOCAL_OPTIONS[@]}" >/dev/null
 
@@ -73,10 +69,10 @@ fi
 "$DOTENVX_EXE_PATH" encrypt --stdout --file "$DOTENVX_PRIVATE_CLEAR_FILENAME" --with "$PUBLIC_KEY" "${LOCAL_OPTIONS[@]}" |
 	sed "s/^DOTENV_PUBLIC_KEY_DOTENVX_PRIVATE_CLEAR=/${PUBLIC_KEY_VARNAME}=/" > "$DOTENVX_PUBLIC_ENCRYPTED_FILENAME"
 
-# Check that the generated CAESAR_SHIFT value begins with encrypted:.
+# Confirm dotenvx produced the public key line expected by the output filename.
 # grep -q checks without printing the line.
-if ! grep -q '^CAESAR_SHIFT="\{0,1\}encrypted:' "$DOTENVX_PUBLIC_ENCRYPTED_FILENAME"; then
-	printf 'Dotenvx did not produce an encrypted CAESAR_SHIFT setting.\n' >&2
+if ! grep -q "^${PUBLIC_KEY_VARNAME}=" "$DOTENVX_PUBLIC_ENCRYPTED_FILENAME"; then
+	printf 'Dotenvx did not produce the expected public key line.\n' >&2
 	exit 1
 fi
 

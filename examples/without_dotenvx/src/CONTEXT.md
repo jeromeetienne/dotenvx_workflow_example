@@ -1,4 +1,4 @@
-# Directory Context: `/tmp/dotenvx_workflow_example/project_plain/src`
+# Directory Context: `/examples/without_dotenvx/src`
 
 ## Purpose
 Apply the configured Caesar shift to a message.

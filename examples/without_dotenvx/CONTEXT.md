@@ -1,4 +1,4 @@
-# Directory Context: `/tmp/dotenvx_workflow_example/project_plain`
+# Directory Context: `/examples/without_dotenvx`
 
 ## Purpose
 Demonstrate a Caesar cipher using a readable configuration file.

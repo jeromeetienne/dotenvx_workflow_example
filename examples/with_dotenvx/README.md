@@ -4,7 +4,7 @@ This project reads `CAESAR_SHIFT` through dotenvx. `CAESAR_SHIFT` is the number 
 
 ## Set up the example
 
-From `project_dotenvxed`, run:
+From `examples/with_dotenvx`, run:
 
 ```sh
 npm install
@@ -12,7 +12,7 @@ npm install
 
 The example is ready to run with shift `5`. Git includes the [readable configuration](.env.dotenvx_private_clear), the [encrypted configuration](.env.dotenvx_public_encrypted), and the [demo key file](.env.dotenvx_keys). The demo key file contains both the public encryption key and the private decryption key. **Anyone can read the demo private key. Use these keys only with public sample data.**
 
-If you need to recreate the readable configuration, copy the [template](.env.dotenvx_private_clear.example) to `.env.dotenvx_private_clear` and replace `XXX` with a whole number from 0 to 25. Then run `npm run dotenv:encrypt` to recreate the encrypted file.
+If you need to recreate the readable configuration, copy the [template](.env.dotenvx_private_clear.example) to `.env.dotenvx_private_clear` and replace `XXX` with a whole number from 0 to 25. Then run `bash ../../scripts/dotenv_encrypt.sh` to recreate the encrypted file.
 
 ## Encrypt and decrypt a message
 
@@ -25,11 +25,11 @@ npm run cli -- decrypt 'Mjqqt, Btwqi!'
 
 The commands print `Mjqqt, Btwqi!` and `Hello, World!`, respectively. Dotenvx may also print a status line. If that line says `via .env.keys`, the command still uses the explicit path `.env.dotenvx_keys` from [package.json](package.json).
 
-To try a different shift, edit `CAESAR_SHIFT` in `.env.dotenvx_private_clear` and run `npm run dotenv:encrypt` again. The command reuses the keys and replaces the encrypted file. When decrypting a message, use the same shift used to encrypt it.
+To try a different shift, edit `CAESAR_SHIFT` in `.env.dotenvx_private_clear` and run `bash ../../scripts/dotenv_encrypt.sh` again. The command reuses the keys and replaces the encrypted file. When decrypting a message, use the same shift used to encrypt it.
 
 ## What the encryption script does
 
-`npm run dotenv:encrypt` runs [`scripts/dotenv_encrypt.sh`](scripts/dotenv_encrypt.sh).
+`bash ../../scripts/dotenv_encrypt.sh` runs the [shared encryption script](../../scripts/dotenv_encrypt.sh) from the current example folder.
 
 1. If `.env.dotenvx_keys` is missing, the script puts a made-up value in `.env.dotenvx_public_encrypted` and calls `dotenvx encrypt` to generate the key pair. The script copies the public key into `.env.dotenvx_keys` alongside the private key.
 2. The script runs `dotenvx encrypt --stdout` on `.env.dotenvx_private_clear` with the public key. `--stdout` tells dotenvx to send the encrypted contents to the script while leaving the input file intact. The script writes the result to `.env.dotenvx_public_encrypted`, replacing the placeholder or previous encrypted contents.

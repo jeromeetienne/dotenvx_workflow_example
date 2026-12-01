@@ -26,7 +26,7 @@ class Cli {
 		const shift = Number(configuredShift);
 		if (/^\d+$/.test(configuredShift) === false || shift >= ALPHABET_LENGTH) {
 			console.error('Set CAESAR_SHIFT in .env.dotenvx_private_clear to a whole number from 0 to 25.');
-			console.error('Then run npm run dotenv:encrypt.');
+			console.error('Then run the dotenvx encryption script.');
 			process.exitCode = 1;
 			return;
 		}
